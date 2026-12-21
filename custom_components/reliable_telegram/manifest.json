@@ -1,0 +1,14 @@
+{
+  "domain": "reliable_telegram",
+  "name": "Reliable Telegram",
+  "after_dependencies": ["telegram_bot"],
+  "codeowners": ["@Tuccro"],
+  "config_flow": true,
+  "documentation": "https://github.com/Tuccro/Reliable-Telegram-HA",
+  "integration_type": "service",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/Tuccro/Reliable-Telegram-HA/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

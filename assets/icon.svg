@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256">
+  <title>Reliable Telegram</title>
+  <defs>
+    <linearGradient id="blue" x2="0.3" y2="1">
+      <stop stop-color="#15b8ed"/>
+      <stop offset="1" stop-color="#0652b7"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="248" height="248" rx="66" fill="url(#blue)"/>
+  <path fill="#fff" d="M48 111 196 47q15-6 12 10l-24 118q-3 14-15 7l-59-44 67-66-91 55-38-7q-11-4 0-9Z"/>
+  <path fill="#ade8ff" d="m86 127 91-55-67 66-10 34Z"/>
+  <circle cx="190" cy="190" r="61" fill="#064797"/>
+  <circle cx="190" cy="190" r="50" fill="#00bc91"/>
+  <path d="m163 190 18 18 36-38" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="14" fill="none"/>
+</svg>

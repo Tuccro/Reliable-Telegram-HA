@@ -1,0 +1,4 @@
+pytest-homeassistant-custom-component==0.13.375
+python-telegram-bot[socks]==22.7
+ruff==0.17.8
+habluetooth==7.1.2

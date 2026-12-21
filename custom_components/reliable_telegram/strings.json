@@ -1,0 +1,184 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Reliable Telegram",
+        "description": "Queue messages using your existing Telegram bot. Configure retry settings in Options. Queued content is stored locally."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Reliable Telegram is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Delivery settings",
+        "description": "Attempts include the first call. New retry settings apply to new messages only.",
+        "data": {
+          "send_max_attempts": "Send attempts (0 = unlimited)",
+          "edit_max_attempts": "Edit attempts (0 = unlimited)",
+          "initial_delay": "Initial retry delay (seconds)",
+          "max_delay": "Maximum retry delay (seconds)",
+          "multiplier": "Backoff multiplier",
+          "capacity": "Pending destination limit",
+          "failed_limit": "Failed records to keep",
+          "coalesce_edits": "Keep only the latest pending edit",
+          "diagnostic_logging": "Log operation and attempt at debug level"
+        }
+      }
+    },
+    "error": {
+      "delay_order": "Maximum delay must be at least the initial delay.",
+      "invalid_multiplier": "Enter a multiplier between 1 and 100.",
+      "whole_numbers": "Only the multiplier may have a fractional part."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pending_messages": {
+        "name": "Pending messages"
+      },
+      "failed_messages": {
+        "name": "Failed messages"
+      },
+      "sent_messages": {
+        "name": "Sent messages"
+      },
+      "retry_count": {
+        "name": "Retry count"
+      },
+      "last_success": {
+        "name": "Last success"
+      },
+      "last_error": {
+        "name": "Last error"
+      },
+      "oldest_pending_message_age": {
+        "name": "Oldest pending message age"
+      }
+    }
+  },
+  "services": {
+    "send_message": {
+      "name": "Send message",
+      "description": "Queue a separate notification for each destination.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Telegram bot"
+        },
+        "entity_id": {
+          "name": "Telegram notify entities"
+        },
+        "chat_id": {
+          "name": "Chat IDs"
+        },
+        "title": {
+          "name": "Title"
+        },
+        "message": {
+          "name": "Message"
+        },
+        "parse_mode": {
+          "name": "Parse mode"
+        },
+        "disable_web_page_preview": {
+          "name": "Disable link previews"
+        },
+        "disable_notification": {
+          "name": "Send silently"
+        },
+        "keyboard": {
+          "name": "Keyboard rows"
+        },
+        "resize_keyboard": {
+          "name": "Resize keyboard"
+        },
+        "one_time_keyboard": {
+          "name": "One-time keyboard"
+        },
+        "inline_keyboard": {
+          "name": "Inline keyboard"
+        },
+        "message_tag": {
+          "name": "Message tag"
+        },
+        "message_thread_id": {
+          "name": "Thread ID"
+        },
+        "reply_to_message_id": {
+          "name": "Reply to message ID"
+        },
+        "max_attempts": {
+          "name": "Maximum attempts (0 = unlimited)"
+        },
+        "initial_delay": {
+          "name": "Initial retry delay (seconds)"
+        },
+        "max_delay": {
+          "name": "Maximum retry delay (seconds)"
+        },
+        "multiplier": {
+          "name": "Backoff multiplier"
+        }
+      }
+    },
+    "edit_message": {
+      "name": "Edit message",
+      "description": "Queue a change to an existing message by numeric ID.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Telegram bot"
+        },
+        "entity_id": {
+          "name": "Telegram notify entities"
+        },
+        "chat_id": {
+          "name": "Chat ID"
+        },
+        "message_id": {
+          "name": "Numeric message ID"
+        },
+        "title": {
+          "name": "Title"
+        },
+        "message": {
+          "name": "Message"
+        },
+        "parse_mode": {
+          "name": "Parse mode"
+        },
+        "disable_web_page_preview": {
+          "name": "Disable link previews"
+        },
+        "inline_keyboard": {
+          "name": "Inline keyboard"
+        },
+        "max_attempts": {
+          "name": "Maximum attempts (0 = unlimited)"
+        },
+        "initial_delay": {
+          "name": "Initial retry delay (seconds)"
+        },
+        "max_delay": {
+          "name": "Maximum retry delay (seconds)"
+        },
+        "multiplier": {
+          "name": "Backoff multiplier"
+        }
+      }
+    },
+    "retry_pending": {
+      "name": "Retry pending messages",
+      "description": "Make waiting messages due now. Bot rate limits and attempt counts still apply."
+    },
+    "retry_failed": {
+      "name": "Retry failed messages",
+      "description": "Move failed messages back to the queue with fresh attempts. Skip superseded edits."
+    },
+    "clear_failed": {
+      "name": "Clear failed messages",
+      "description": "Permanently delete all retained failures, including superseded edits."
+    }
+  }
+}
